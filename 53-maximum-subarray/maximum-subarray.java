@@ -4,7 +4,9 @@ class Solution {
         int maxSum = nums[0];
 
         for(int i=1; i<nums.length; i++){
-            currSum = Math.max(nums[i],currSum+nums[i]);
+            int sum = currSum + nums[i];
+
+            currSum = Math.max(sum,nums[i]);
             maxSum = Math.max(currSum,maxSum);
         }
         return maxSum;
