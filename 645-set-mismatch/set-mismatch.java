@@ -14,7 +14,7 @@ class Solution {
         for(int i=1; i<=nums.length; i++){
             if(!set.contains(i)){
                 missing = i;
-                
+                break;
             }
         }
         return new int[]{duplicate,missing};
