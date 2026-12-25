@@ -3,13 +3,14 @@ class Solution {
         String[] words = s.trim().split(" ");
 
         StringBuilder ans = new StringBuilder();
-
         for(int i=words.length-1; i>=0; i--){
             if(words[i].length() > 0){
                 ans.append(words[i]);
                 ans.append(" ");
             }
         }
-        return ans.substring(0,ans.length()-1).toString();
+        return ans.toString().trim();
     }
 }
+
+
