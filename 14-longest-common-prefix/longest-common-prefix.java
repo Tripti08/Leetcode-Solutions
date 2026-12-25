@@ -4,15 +4,16 @@ class Solution {
 
         Arrays.sort(strs);
 
-        char[] first = strs[0].toCharArray();
-        char[] last = strs[strs.length-1].toCharArray();
+        String start = strs[0];
+        String last = strs[strs.length-1];
 
-        for(int i=0; i<first.length; i++){
-            if(first[i] != last[i]){
+        for(int i=0; i<start.length(); i++){
+            if(start.charAt(i) != last.charAt(i)){
                 break;
             }
-            result.append(first[i]);
+            result.append(start.charAt(i));
         }
         return result.toString();
     }
 }
+
