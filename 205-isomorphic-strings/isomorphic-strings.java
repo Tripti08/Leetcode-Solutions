@@ -1,6 +1,6 @@
 class Solution {
     public boolean isIsomorphic(String s, String t) {
-        if(s.length() != t.length()) return false;
+        if(s.length() != t.length())return false;
 
         HashMap<Character,Character> map = new HashMap<>();
 
@@ -12,16 +12,18 @@ class Solution {
                 if(!map.containsValue(replacement)){
                     map.put(original,replacement);
                 }
-                else
-                return false;
+                else{
+                    return false;
+                }
             }
             else{
                 char mappedCharacter = map.get(original);
                 if(mappedCharacter != replacement){
                     return false;
                 }
-            }
+            }  
         }
         return true;
+
     }
 }
