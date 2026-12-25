@@ -1,29 +1,33 @@
 class Solution {
-    public boolean isVowel(char c){
-        return "aeiouAEIOU".indexOf(c) != -1;
-    }
 
+    public boolean isVowel(char c){
+        return "AEIOUaeiou".indexOf(c) != -1;
+    }
     public String reverseVowels(String s) {
-        char []arr = s.toCharArray();
+        char[] arr = s.toCharArray();
+
         int left = 0;
         int right = s.length()-1;
 
-
         while(left < right){
 
-        while(left < right && !isVowel(arr[left])){
+            while(left < right && !isVowel(arr[left])){
+                left++;
+            }
+
+            while(left < right && !isVowel(arr[right])){
+                right--;
+            }
+
+            char temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
             left++;
-        } 
-        while(left < right && !isVowel(arr[right])){
             right--;
         }
-        char temp = arr[left];
-        arr[left] = arr[right];
-        arr[right] = temp;
-        left++;
-        right--;
-        }
-
         return new String(arr);
+        
+        
     }
 }
+
