@@ -10,7 +10,7 @@ class Solution {
         map.put('D',500);
         map.put('M',1000);
 
-        int ans = 0;
+        int ans = 0; 
 
         for(int i=0; i<s.length(); i++){
             if(i+1 < s.length() && map.get(s.charAt(i)) < map.get(s.charAt(i+1))){
