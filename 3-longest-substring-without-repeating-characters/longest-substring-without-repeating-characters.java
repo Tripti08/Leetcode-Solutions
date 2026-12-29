@@ -14,8 +14,9 @@ class Solution {
             map.put(ch,right);
 
             maxLen = Math.max(maxLen,right-left+1);
-            
         }
         return maxLen;
     }
 }
+
+
