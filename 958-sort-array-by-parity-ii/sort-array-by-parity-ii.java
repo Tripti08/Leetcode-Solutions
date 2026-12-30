@@ -4,10 +4,10 @@ class Solution {
         int right = 1;
 
         while(left < nums.length && right < nums.length){
-            if(nums[left] %2 == 0){
+            if(nums[left] % 2 == 0){
                 left += 2;
             }
-            else if(nums[right]%2 != 0){
+            else if(nums[right] % 2 != 0){
                 right += 2;
             }
             else{
@@ -21,3 +21,4 @@ class Solution {
         return nums;
     }
 }
+
