@@ -6,8 +6,8 @@ class Solution {
 
         while(left < right){
             int width = right-left;
-            int h = Math.min(height[right],height[left]);
-            int area = width * h;
+            int h = Math.min(height[left],height[right]);
+            int area = width*h;
 
             maxArea = Math.max(maxArea,area);
 
