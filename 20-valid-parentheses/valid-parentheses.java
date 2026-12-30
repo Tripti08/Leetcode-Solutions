@@ -3,7 +3,6 @@ class Solution {
         Stack<Character> stack = new Stack<>();
 
         for(char ch : s.toCharArray()){
-
             if(ch == '(' || ch == '{' || ch == '['){
                 stack.push(ch);
             }
@@ -13,8 +12,7 @@ class Solution {
                 }
 
                 char top = stack.peek();
-
-                if((ch == ')' && top != '(') || (ch == '}' && top != '{') || (ch == ']' && top != '[')){
+                if(ch == ')' && top != '(' || ch == '}' && top != '{' || ch == ']' && top != '['){
                     return false;
                 }
                 stack.pop();
@@ -23,3 +21,4 @@ class Solution {
         return stack.isEmpty();
     }
 }
+
