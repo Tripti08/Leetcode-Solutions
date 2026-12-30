@@ -2,22 +2,22 @@ class Solution {
     public int[] sortedSquares(int[] nums) {
         
         int n = nums.length;
-        int [] ans = new int[n];
+        int[] ans = new int[n];
         int left = 0;
         int right = n-1;
         int index = n-1;
 
         while(left <= right){
-            int leftSquare = nums[left]*nums[left];
-            int rightSquare = nums[right]*nums[right];
+            int leftSquares = nums[left]*nums[left];
+            int rightSquares = nums[right]*nums[right];
 
-            if(leftSquare > rightSquare){
-                ans[index] = leftSquare;
+            if(leftSquares > rightSquares){
+                ans[index] = leftSquares;
                 index--;
                 left++;
             }
             else{
-                ans[index] = rightSquare;
+                ans[index] = rightSquares;
                 index--;
                 right--;
             }
