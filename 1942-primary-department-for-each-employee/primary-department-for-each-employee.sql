@@ -9,3 +9,4 @@ union all
 select employee_id, department_id
 from employee
 where primary_flag = 'Y'
+order by employee_id
