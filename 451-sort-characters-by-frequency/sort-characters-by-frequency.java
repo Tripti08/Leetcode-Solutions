@@ -9,14 +9,17 @@ class Solution {
 
         List<Character> chars = new ArrayList<>(map.keySet());
 
-        Collections.sort(chars, (a,b)-> map.get(b) - map.get(a));
+        Collections.sort(chars, (a,b) -> map.get(b) - map.get(a));
 
         StringBuilder sb = new StringBuilder();
+
         for(char c : chars){
-            for(int i=0; i<map.get(c); i++){
+        for(int i=0; i<map.get(c); i++){
             sb.append(c);
-            }
+        }
         }
         return sb.toString();
     }
 }
+
+
