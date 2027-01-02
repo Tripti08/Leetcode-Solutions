@@ -1,32 +1,27 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-       HashMap<Integer,Integer> map = new HashMap<>();
 
-       for(int num : nums){
-        map.put(num,map.getOrDefault(num,0)+1);
-       } 
 
-       List<Integer>[] bucket = new List[nums.length+1];
-       for(int key : map.keySet()){
-        int freq = map.get(key);
-        if(bucket[freq] == null){
-            bucket[freq] = new ArrayList<>();
+        // Step 1: Count frequency
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for(int num : nums) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
         }
-        bucket[freq].add(key);
-       }
 
-       int[] result = new int[k];
-       int index = 0;
-       for(int i=bucket.length-1; i>=0; i--){
-        if(bucket[i] != null){
-            for(int num : bucket[i]){
-                result[index++] = num;
-            }
-            if(index == k){
-                return result;
-            }
+        // Step 2: Store unique elements in a list
+        List<Integer> list = new ArrayList<>(map.keySet());
+
+        // Step 3: Sort according to frequency
+        list.sort((a, b) -> map.get(b) - map.get(a));
+
+        // Step 4: Store top k elements
+        int[] result = new int[k];
+
+        for(int i = 0; i < k; i++) {
+            result[i] = list.get(i);
         }
-       }
-       return result;
+
+        return result;
     }
 }
